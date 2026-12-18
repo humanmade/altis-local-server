@@ -12,9 +12,9 @@ services:
       - "$PWD/vendor/ssl-key.pem:/etc/traefik/ssl-key.pem"
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
-      - '8080:8080'
-      - '80:80'
-      - '443:443'
+      - '${CI:+127.0.0.1:}8080:8080'
+      - '${CI:+127.0.0.1:}80:80'
+      - '${CI:+127.0.0.1:}443:443'
 
 networks:
   proxy:
